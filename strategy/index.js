@@ -15,7 +15,12 @@ const GRID = 1000000;
 const HOUR_MS = 3600000;
 const MOM_REB_MS = 168 * HOUR_MS;
 const QP_MS = 24 * HOUR_MS;
-const ANCHOR_W = 0.35;
+// The anchor sleeve is the steadier of the two baseline books: its drift estimate
+// is Student-t weighted, depth-aware and scored by its own shadow book, while the
+// primary sleeve reacts faster to the same hours. Give the anchor the larger
+// share of the baseline blend; the primary keeps a minority voice for the hours
+// where its faster reading is right.
+const ANCHOR_W = 0.65;
 const ANCHOR_MOM = 0.2;
 const PRIM_MOM = 0.06;
 const MOM_DAMP = 0.55;
@@ -28,7 +33,11 @@ const INIT_L2 = 2.4;
 const DAILY_L2 = 1.8;
 const L2_EXIT_MULT = 0.35;
 const MIN_WARMUP = 168;
-const OUTER_HEAD_W = 0.3;
+// The challenger QP re-solves the whole book daily from its own state; the
+// baseline blend already carries the anchor, drift and momentum readings with
+// their costs inside their objectives. Weight the reference toward the baseline
+// and let the challenger tilt it, rather than the other way round.
+const OUTER_HEAD_W = 0.65;
 const RAW_HEAD_W = 0.5;
 
 function estimateCost(symbol, bar) {

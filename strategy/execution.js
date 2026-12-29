@@ -8,7 +8,11 @@ const GAMMA = 26.5;
 const SYNC_GAMMA = 22.5;
 const JS_MULT = 1.35;
 const FEE_MULT = 1.25;
-const BAND = 1.4;
+// No-trade band, in multiples of a leg's one-way cost: a daily repricing smaller
+// than this is mostly the estimate moving, not the market, and paying the venue
+// fee plus impact to follow it costs more than the tilt can earn before the next
+// repricing. Wider band, fewer fee-paying micro-trades.
+const BAND = 4.2;
 const STEP_DAY = 0.88;
 const STEP_INIT = 0.8;
 const HEAD_ANCHOR = 0.2;
